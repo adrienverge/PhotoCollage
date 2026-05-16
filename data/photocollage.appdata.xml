@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<application>
- <id type="desktop">photocollage.desktop</id>
+<component type="desktop">
+ <id>photocollage.desktop</id>
  <metadata_license>CC-BY-3.0</metadata_license>
  <project_license>GPL-2.0+</project_license>
  <name>PhotoCollage</name>
- <content_rating type="oars-1.0" />
+ <developer_name>Adrien Vergé</developer_name>
+ <launchable type="desktop-id">photocollage.desktop</launchable>
+ <content_rating type="oars-1.1" />
  <summary>Graphical tool to make photo collage posters</summary>
  <summary xml:lang="cs">Grafický nástroj pro vytváření koláží z fotografií</summary>
  <summary xml:lang="de">Grafisches Werkzeug zum erstellen von Foto-Collagen Poster</summary>
@@ -12,6 +14,7 @@
  <summary xml:lang="fr">Outil graphique pour fabriquer des posters en collant plusieurs photos</summary>
  <summary xml:lang="it">Strumento grafico per creare collage di fotografie</summary>
  <summary xml:lang="nl">Grafische toepassing om fotocollageposters te maken</summary>
+ <summary xml:lang="pl">Graficzne narzędzie do tworzenia kolaży ze zdjęć</summary>
 <summary xml:lang="pt-br">Ferramenta gráfica para fazer pôsteres de colagem de fotos</summary>
  <summary xml:lang="ru">Графический инструмент для создания фотоколлажей</summary>
  <summary xml:lang="uk">Графічний застосунок для створення фотоколажів</summary>
@@ -140,6 +143,23 @@
    Photocollage faz mais ou menos o mesmo que muitos sites comerciais,
    porém, de graça e com código aberto.
   </p>
+  <p xml:lang="pl">
+  PhotoCollage pozwala Ci stworzyć kolaż zdjęć. Składa on 
+  wprowadzone fotografie w plakat kolażu. Zdjęcia są automatycznie
+  układane by wypełnić całą przestrzeń, wtedy możesz dostosować
+  końcowy układ, wymiary, obranowanie lub wymienić zdjęcia w wygenerowanym
+  projekcie.
+  Na końcu, gotowy kolaż może być zapisany w dowolnym rozmiarze.
+  </p>
+  <p xml:lang="pl">
+  Algorytm generuje losowy układ, w który zdjęcia są układane w sposób
+  wykorzystujący całą wolną przestrzeń. Próbuje on wypełnić cały obraz
+  utrzymując każde zdjęcie tak wielkie jak to tylko możliwe.
+  </p>
+  <p xml:lang="pl">
+  PhotoCollage zapewnia mniej więcej to samo, co wiele komercyjnych stron,
+  ale za darmo i z otwartym kodem.
+  </p>
   <p xml:lang="ru">
    PhotoCollage позволяет создавать фотоколлажи. Из данных ему
    фотографий он генерирует большой постер. Фотографии автоматически
@@ -175,12 +195,15 @@
  </description>
  <screenshots>
   <screenshot type="default" width="800" height="450">
-   https://github.com/adrienverge/PhotoCollage/raw/v1.4.0/screenshots/photocollage-1.4-preview.png
+   <image>https://github.com/adrienverge/PhotoCollage/raw/v1.4.0/screenshots/photocollage-1.4-preview.png</image>
   </screenshot>
  </screenshots>
  <url type="homepage">https://github.com/adrienverge/PhotoCollage</url>
- <updatecontact>adrienverge_at_gmail.com</updatecontact>
+ <url type="bugtracker">https://github.com/adrienverge/PhotoCollage/issues</url>
+ <url type="vcs-browser">https://github.com/adrienverge/PhotoCollage</url>
+ <url type="translate">https://github.com/adrienverge/PhotoCollage/tree/master/po</url>
+ <update_contact>adrienverge_at_gmail.com</update_contact>
  <releases>
    <release version="1.4.5" date="2021-07-09" />
  </releases>
-</application>
+</component>
