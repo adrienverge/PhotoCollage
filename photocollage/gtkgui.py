@@ -21,12 +21,13 @@ import math
 import os.path
 import random
 import sys
+from threading import Thread
 import urllib.parse
 
 import cairo
 import gi
 
-from photocollage import APP_NAME, artwork, collage, render
+from photocollage import APP_NAME, artwork, collage, generator, render
 from photocollage.render import PIL_SUPPORTED_EXTS as EXTS
 
 gi.require_version('Gtk', '3.0')
@@ -202,6 +203,12 @@ class PhotoCollageWindow(Gtk.Window):
         self.btn_choose_images.connect("clicked", self.choose_images)
         box.pack_start(self.btn_choose_images, False, False, 0)
 
+        script = os.environ.get('PHOTOCOLLAGE_GENERATOR')
+        if script:
+            button = Gtk.Button(label=_("Generate image..."))
+            button.connect("clicked", self.generate_image, script)
+            box.pack_start(button, False, False, 0)
+
         self.btn_save = Gtk.Button(label=_("Save poster..."))
         self.btn_save.set_image(Gtk.Image.new_from_stock(
             Gtk.STOCK_SAVE_AS, Gtk.IconSize.LARGE_TOOLBAR))
@@ -289,6 +296,28 @@ class PhotoCollageWindow(Gtk.Window):
                 % {"imgname": e.photoname})
             dialog.run()
             dialog.destroy()
+
+    def generate_image(self, button, script):
+        def finish(path, failed):
+            button.set_sensitive(True)
+            if failed:
+                dialog = ErrorDialog(self, _("Could not generate image."))
+                dialog.run()
+                dialog.destroy()
+            elif path:
+                self.update_photolist([path])
+            return False
+
+        def worker():
+            try:
+                path = generator.generate(script)
+            except Exception:
+                GObject.idle_add(finish, None, True)
+            else:
+                GObject.idle_add(finish, path, False)
+
+        button.set_sensitive(False)
+        Thread(target=worker, daemon=True).start()
 
     def choose_images(self, button):
         dialog = PreviewFileChooserDialog(title=_("Choose images"),

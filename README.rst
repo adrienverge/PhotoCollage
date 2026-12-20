@@ -99,3 +99,26 @@ Hacking
 
    flake8 .
    python -m unittest tests/test_*.py
+
+Optional image generator
+------------------------
+
+Choose **Generate image...** next to **Add images...** to append a photo. The feature is off by default. For example, install
+`Pixel Studio <https://github.com/blovett80/pixel-creative-plugins/tree/main/studio>`_
+for PixelDojo and PixelRouter. Use a source install with Python 3.10+ and Tk.
+Run this in the same terminal before starting the editor.
+
+.. code-block:: sh
+
+   export PHOTOCOLLAGE_GENERATOR="$HOME/PixelStudio/generate.py"
+
+Only configure a trusted script. It runs with your permissions using the
+editor's Python interpreter in isolated mode. The editor sends no document
+or credentials. Enter a prompt and matching key in the companion. Your
+selected provider receives these details and live requests can cost money.
+Keep the job ID to resume interrupted work. Closing without a result leaves
+the editor unchanged.
+
+Other scripts can use the same interface. Supply an absolute Python script
+path. Print one absolute PNG, JPEG or WebP path in the same directory to
+standard output, or print nothing to cancel. Exit nonzero on failure.
