@@ -220,6 +220,14 @@ class TestCollage(unittest.TestCase):
                   "        [20 10-- ------]")
         self.assertEqual(repr(page), wanted)
 
+    def test_adjust_zero_height_cell(self):
+        self.force_cell_position(0)
+        self.prevent_cell_extension()
+
+        page = Page(100, 0.6, 1)
+        page.add_cell(Photo("img", 10, 0))
+        page.adjust()  # before: ZeroDivisionError in adjust_height
+
 
 if __name__ == '__main__':
     unittest.main()

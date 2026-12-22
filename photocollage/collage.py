@@ -337,7 +337,10 @@ class Column:
         for group in groups:
             if not group.cells:
                 continue
-            alpha = group.h / sum(c.h for c in group.cells)
+            group_cells_h = sum(c.h for c in group.cells)
+            if group_cells_h <= 0:
+                continue
+            alpha = group.h / group_cells_h
             for c in group.cells:
                 c.h = c.h * alpha
 
